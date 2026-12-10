@@ -35,11 +35,7 @@
     width:44px; height:44px; display:grid; place-items:center; border-radius:10px;
     border:1px solid var(--line); color:var(--fg);
   }
-  .icons button {
-    width:44px; height:44px; display:grid; place-items:center; border-radius:10px; cursor:pointer;
-    border:1px solid var(--line); color:var(--fg); background:transparent; padding:0; font:inherit;
-  }
-  .icons a:hover, .icons a:focus-visible, .icons button:hover, .icons button:focus-visible { border-color:var(--accent); color:var(--accent); }
+  .icons a:hover, .icons a:focus-visible { border-color:var(--accent); color:var(--accent); }
   .status { min-height:1.4em; margin:10px 0 0; font-size:.85rem; color:var(--muted); }
   .icons svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   h2 { font-size:1.2rem; margin:36px 0 12px; }
@@ -76,9 +72,6 @@
         <a href="#" id="email-link" aria-label="Email">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
         </a>
-        <button type="button" id="copy-email" aria-label="Copy email address">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-        </button>
       </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </div>
@@ -108,16 +101,16 @@
 </main>
 <script>
   // Builds the address at load time so it isn't plain text in the HTML.
+  // Clicking the email icon opens the mail app (normal mailto) and also copies the address.
   (function () {
     var addr = ['carmine', 'ska.8w'].join('-') + '@' + ['icloud', 'com'].join('.');
     var link = document.getElementById('email-link');
-    var copy = document.getElementById('copy-email');
     var status = document.getElementById('status');
-    if (link) link.href = 'mailto:' + addr;
-    if (!copy) return;
-    copy.addEventListener('click', function () {
+    if (!link) return;
+    link.href = 'mailto:' + addr;
+    link.addEventListener('click', function () {
       function done() { status.textContent = 'Copied ' + addr; }
-      function fallback() { status.textContent = 'Copy this address: ' + addr; }
+      function fallback() { status.textContent = 'Email: ' + addr; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(addr).then(done, fallback);
       } else { fallback(); }
