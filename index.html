@@ -24,9 +24,8 @@
   .card { background:var(--card); padding:40px 30px 34px; }
   .top { text-align:center; }
   .avatar {
-    width:112px; height:112px; margin:0 auto 18px; border-radius:50%;
-    border:3px solid var(--accent); display:grid; place-items:center;
-    font-size:2.2rem; font-weight:700; letter-spacing:.02em; color:var(--accent); background:#161614;
+    display:block; width:128px; height:128px; margin:0 auto 18px; border-radius:50%;
+    border:3px solid var(--accent); object-fit:cover; background:#161614;
   }
   h1 { font-size:1.9rem; margin:0 0 4px; }
   .tag { color:var(--muted); margin:0 0 22px; }
@@ -62,7 +61,7 @@
 <main>
   <div class="card">
     <div class="top">
-      <div class="avatar" aria-hidden="true">JH</div>
+      <img class="avatar" src="photo.jpg" width="128" height="128" alt="Jack Holden skydiving in a blue helmet and suit">
       <h1>Jack Holden</h1>
       <p class="tag">TV editor and camera operator. Melbourne.</p>
       <div class="icons">
