@@ -61,21 +61,19 @@
   .proj { display:block; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:0 0 14px; background:#1c1c1a; }
   /* hover reveal: dim the image and show text (mouse devices only) */
   .ov { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; padding:12px; text-align:center; color:#f6f5ef; opacity:0; transition:opacity .18s; pointer-events:none; line-height:1.3; }
-  .ov b { font-size:.95rem; }
-  .ov i { font-style:normal; font-size:.82rem; color:#d9d8d0; }
-  .ov u { text-decoration:none; font-size:.78rem; color:var(--accent); font-weight:600; }
+  .ov b { font-size:1.3rem; line-height:1.2; }
+  .ov i { font-style:normal; font-size:1rem; color:#e4e3db; }
   .logo-card, .shot-btn, .track a, .grid button { position:relative; }
+  .logo-card, .track a { cursor:pointer; }
   @media (hover:hover) {
     .logo-card:hover > img, .logo-card:focus-visible > img, .shot-btn:hover .shot-svg, .shot-btn:focus-visible .shot-svg,
-    .track a:hover > img, .track a:focus-visible > img, .grid button:hover > img, .grid button:focus-visible > img { filter:brightness(.28); }
+    .track a:hover > img, .track a:focus-visible > img, .grid button:hover > img, .grid button:focus-visible > img { filter:brightness(.1); }
     .logo-card > img, .shot-svg, .track a > img, .grid button > img { transition:filter .18s; }
     .logo-card:hover .ov, .logo-card:focus-visible .ov, .shot-btn:hover .ov, .shot-btn:focus-visible .ov,
     .track a:hover .ov, .track a:focus-visible .ov, .grid button:hover .ov, .grid button:focus-visible .ov { opacity:1; }
-    .track a:hover .cap, .track a:focus-visible .cap { opacity:0; }
     .grid .ov { padding:6px; gap:3px; }
-    .grid .ov b { font-size:.8rem; } .grid .ov u { font-size:.7rem; }
+    .grid .ov b { font-size:1rem; }
   }
-  .proj-body { padding:14px 14px 16px; }
   .proj-head { display:flex; align-items:center; gap:12px; margin:0 0 8px; }
   .logo-card { background:#000; padding:16px 14px 14px; text-decoration:none; text-align:center; }
   .logo-card:hover, .logo-card:focus-visible { border-color:var(--accent); }
@@ -86,7 +84,6 @@
   .proj-link:hover h4, .proj-link:focus-visible h4 { color:var(--accent); text-decoration:underline; }
   .proj-link img { width:48px; height:48px; border-radius:11px; flex:none; }
   .track a { flex:0 0 100%; display:block; position:relative; scroll-snap-align:center; }
-  .cap { position:absolute; left:0; right:0; bottom:0; padding:22px 44px 9px 12px; font-size:.78rem; font-weight:600; line-height:1.25; color:#f6f5ef; background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0)); pointer-events:none; }
   .proj-head img { width:48px; height:48px; border-radius:11px; flex:none; }
   .proj h4 { margin:0; font-size:1.05rem; line-height:1.25; }
   .proj p { margin:0 0 12px; }
@@ -160,7 +157,7 @@
         <a class="proj logo-card" href="https://lineupfoundry.com" target="_blank" rel="noopener noreferrer" aria-label="Lineup Foundry">
           <img class="lf-anvil" src="images/lf-anvil.svg" alt="" width="586" height="644" loading="lazy">
           <img class="lf-word" src="images/lf-wordmark.webp" alt="Lineup Foundry" width="720" height="313" loading="lazy">
-          <span class="ov"><b>Lineup Foundry</b><i>Turns your team's GameChanger stats into an optimised batting order.</i><u>Visit lineupfoundry.com &nearr;</u></span>
+          <span class="ov"><b>Stop guessing. Start forging.</b><i>The batting order app for travel ball coaches. Import your GameChanger stats, choose your strategy, and hammer out your lineup in seconds.</i></span>
         </a>
         <div class="proj">
           <button class="shot-btn" id="shot-open" type="button" data-lb data-group="dash" data-full="images/preston-dashboard.jpg" data-alt="Screenshot of the Preston Pirates stats dashboard showing game-by-game trends" aria-label="View the Preston Pirates dashboard screenshot full size">
@@ -191,39 +188,35 @@
             <polyline points="222,190 252,170 282,178 312,146 342,154 372,124" fill="none" stroke="#d32030" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
             <polyline points="222,196 252,188 282,184 312,172 342,168 372,160" fill="none" stroke="#6f8be8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
           </svg>
-            <span class="ov"><b>Preston Pirates dashboard</b><i>Built for my baseball club: game-by-game trends, team leaders, stats and the ladder.</i><u>See the real screenshot</u></span>
+            <span class="ov"><b>Your season, at a glance</b><i>Game-by-game trends, team leaders and the ladder, all in one fast, clear stats dashboard.</i></span>
           </button>
-          <div class="proj-body">
-            <div class="proj-head"><h4>Preston Pirates dashboard</h4></div>
-            <p>A stats dashboard I built for my baseball club: team trends, leaders and the ladder.</p>
-          </div>
         </div>
       </div>
       <div class="col">
         <h3>TV Editing Work</h3>
         <div class="carousel">
           <div class="track" id="track" tabindex="0" aria-label="Stills from shows I've edited">
-            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Moon Landing – Worldwide – TV editing portfolio"><img src="images/editing/moon.jpg" width="1000" height="562" alt="Still from Moon Landing – Worldwide" loading="lazy"><span class="cap">Moon Landing – Worldwide</span><span class="ov"><b>Moon Landing – Worldwide</b><u>See my editing portfolio &nearr;</u></span></a>
-            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="How the Universe Works – Discovery Channel – TV editing portfolio"><img src="images/editing/blackholes.jpg" width="1000" height="562" alt="Still from How the Universe Works – Discovery Channel" loading="lazy"><span class="cap">How the Universe Works – Discovery Channel</span><span class="ov"><b>How the Universe Works – Discovery Channel</b><u>See my editing portfolio &nearr;</u></span></a>
-            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Channel 4 Dispatches: The Prince and the Paedophile – TV editing portfolio"><img src="images/editing/prince.jpg" width="1000" height="562" alt="Still from Channel 4 Dispatches: The Prince and the Paedophile" loading="lazy"><span class="cap">Channel 4 Dispatches: The Prince and the Paedophile</span><span class="ov"><b>Channel 4 Dispatches: The Prince and the Paedophile</b><u>See my editing portfolio &nearr;</u></span></a>
-            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Take That – BBC 1 – TV editing portfolio"><img src="images/editing/take-that.jpg" width="1000" height="562" alt="Still from Take That – BBC 1" loading="lazy"><span class="cap">Take That – BBC 1</span><span class="ov"><b>Take That – BBC 1</b><u>See my editing portfolio &nearr;</u></span></a>
-            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="The Listening Post – Al Jazeera – TV editing portfolio"><img src="images/editing/listening-post.jpg" width="1000" height="562" alt="Still from The Listening Post – Al Jazeera" loading="lazy"><span class="cap">The Listening Post – Al Jazeera</span><span class="ov"><b>The Listening Post – Al Jazeera</b><u>See my editing portfolio &nearr;</u></span></a>
-            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Mythical Beasts – Discovery Channel – TV editing portfolio"><img src="images/editing/vampires.jpg" width="1000" height="562" alt="Still from Mythical Beasts – Discovery Channel" loading="lazy"><span class="cap">Mythical Beasts – Discovery Channel</span><span class="ov"><b>Mythical Beasts – Discovery Channel</b><u>See my editing portfolio &nearr;</u></span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Moon Landing – Worldwide – TV editing portfolio"><img src="images/editing/moon.jpg" width="1000" height="562" alt="Still from Moon Landing – Worldwide" loading="lazy"><span class="ov"><b>Moon Landing</b><i>Worldwide</i></span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="How the Universe Works – Discovery Channel – TV editing portfolio"><img src="images/editing/blackholes.jpg" width="1000" height="562" alt="Still from How the Universe Works – Discovery Channel" loading="lazy"><span class="ov"><b>How the Universe Works</b><i>Discovery Channel</i></span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Channel 4 Dispatches: The Prince and the Paedophile – TV editing portfolio"><img src="images/editing/prince.jpg" width="1000" height="562" alt="Still from Channel 4 Dispatches: The Prince and the Paedophile" loading="lazy"><span class="ov"><b>Channel 4 Dispatches</b><i>The Prince and the Paedophile</i></span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Take That – BBC 1 – TV editing portfolio"><img src="images/editing/take-that.jpg" width="1000" height="562" alt="Still from Take That – BBC 1" loading="lazy"><span class="ov"><b>Take That</b><i>BBC 1</i></span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="The Listening Post – Al Jazeera – TV editing portfolio"><img src="images/editing/listening-post.jpg" width="1000" height="562" alt="Still from The Listening Post – Al Jazeera" loading="lazy"><span class="ov"><b>The Listening Post</b><i>Al Jazeera</i></span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Mythical Beasts – Discovery Channel – TV editing portfolio"><img src="images/editing/vampires.jpg" width="1000" height="562" alt="Still from Mythical Beasts – Discovery Channel" loading="lazy"><span class="ov"><b>Mythical Beasts</b><i>Discovery Channel</i></span></a>
           </div>
           <button class="cbtn prev" id="prev" aria-label="Previous still">&#8249;</button>
           <button class="cbtn next" id="next" aria-label="Next still">&#8250;</button>
         </div>
         <h3 class="ph">Photography</h3>
         <div class="grid">
-            <button type="button" data-lb data-group="photos" data-full="images/photos/london.jpg" data-alt="A London street looking up at a glass tower under a dramatic sky" aria-label="View photo full size: A London street looking up at a glass tower under a dramatic sky"><img src="images/photos/london-thumb.jpg" width="480" height="480" alt="A London street looking up at a glass tower under a dramatic sky" loading="lazy"><span class="ov"><b>London street</b><u>View full size</u></span></button>
-            <button type="button" data-lb data-group="photos" data-full="images/photos/wimbledon.jpg" data-alt="A packed tennis stadium with sunbeams over the grass court" aria-label="View photo full size: A packed tennis stadium with sunbeams over the grass court"><img src="images/photos/wimbledon-thumb.jpg" width="480" height="480" alt="A packed tennis stadium with sunbeams over the grass court" loading="lazy"><span class="ov"><b>Wimbledon</b><u>View full size</u></span></button>
-            <button type="button" data-lb data-group="photos" data-full="images/photos/mural.jpg" data-alt="A colourful mural at the end of a black-and-white laneway" aria-label="View photo full size: A colourful mural at the end of a black-and-white laneway"><img src="images/photos/mural-thumb.jpg" width="480" height="480" alt="A colourful mural at the end of a black-and-white laneway" loading="lazy"><span class="ov"><b>Laneway mural</b><u>View full size</u></span></button>
-            <button type="button" data-lb data-group="photos" data-full="images/photos/barbican.jpg" data-alt="Sunlight through a glass roof onto concrete walls covered in plants" aria-label="View photo full size: Sunlight through a glass roof onto concrete walls covered in plants"><img src="images/photos/barbican-thumb.jpg" width="480" height="480" alt="Sunlight through a glass roof onto concrete walls covered in plants" loading="lazy"><span class="ov"><b>The Barbican</b><u>View full size</u></span></button>
-            <button type="button" data-lb data-group="photos" data-full="images/photos/valley.jpg" data-alt="A blue-toned snowy valley with a mountain beyond the pine trees" aria-label="View photo full size: A blue-toned snowy valley with a mountain beyond the pine trees"><img src="images/photos/valley-thumb.jpg" width="480" height="480" alt="A blue-toned snowy valley with a mountain beyond the pine trees" loading="lazy"><span class="ov"><b>Snow valley</b><u>View full size</u></span></button>
-            <button type="button" data-lb data-group="photos" data-full="images/photos/spider.jpg" data-alt="Close-up of a garden spider" aria-label="View photo full size: Close-up of a garden spider"><img src="images/photos/spider-thumb.jpg" width="480" height="480" alt="Close-up of a garden spider" loading="lazy"><span class="ov"><b>Garden spider</b><u>View full size</u></span></button>
-            <button type="button" data-lb data-group="photos" data-full="images/photos/glass-ceiling.jpg" data-alt="Black-and-white view up through a steel-and-glass roof" aria-label="View photo full size: Black-and-white view up through a steel-and-glass roof"><img src="images/photos/glass-ceiling-thumb.jpg" width="480" height="480" alt="Black-and-white view up through a steel-and-glass roof" loading="lazy"><span class="ov"><b>Glass ceiling</b><u>View full size</u></span></button>
-            <button type="button" data-lb data-group="photos" data-full="images/photos/glasses.jpg" data-alt="A purple-lit portrait with reflective glasses" aria-label="View photo full size: A purple-lit portrait with reflective glasses"><img src="images/photos/glasses-thumb.jpg" width="480" height="480" alt="A purple-lit portrait with reflective glasses" loading="lazy"><span class="ov"><b>Purple glasses</b><u>View full size</u></span></button>
-            <button type="button" data-lb data-group="photos" data-full="images/photos/stadium.jpg" data-alt="A packed stadium at dusk during a footy match" aria-label="View photo full size: A packed stadium at dusk during a footy match"><img src="images/photos/stadium-thumb.jpg" width="480" height="480" alt="A packed stadium at dusk during a footy match" loading="lazy"><span class="ov"><b>MCG</b><u>View full size</u></span></button>
+            <button type="button" data-lb data-group="photos" data-full="images/photos/london.jpg" data-alt="A London street looking up at a glass tower under a dramatic sky" aria-label="View photo full size: A London street looking up at a glass tower under a dramatic sky"><img src="images/photos/london-thumb.jpg" width="480" height="480" alt="A London street looking up at a glass tower under a dramatic sky" loading="lazy"><span class="ov"><b>London City</b></span></button>
+            <button type="button" data-lb data-group="photos" data-full="images/photos/wimbledon.jpg" data-alt="A packed tennis stadium with sunbeams over the grass court" aria-label="View photo full size: A packed tennis stadium with sunbeams over the grass court"><img src="images/photos/wimbledon-thumb.jpg" width="480" height="480" alt="A packed tennis stadium with sunbeams over the grass court" loading="lazy"><span class="ov"><b>Wimbledon</b></span></button>
+            <button type="button" data-lb data-group="photos" data-full="images/photos/mural.jpg" data-alt="A colourful mural at the end of a black-and-white laneway" aria-label="View photo full size: A colourful mural at the end of a black-and-white laneway"><img src="images/photos/mural-thumb.jpg" width="480" height="480" alt="A colourful mural at the end of a black-and-white laneway" loading="lazy"><span class="ov"><b>Collingwood</b></span></button>
+            <button type="button" data-lb data-group="photos" data-full="images/photos/barbican.jpg" data-alt="Sunlight through a glass roof onto concrete walls covered in plants" aria-label="View photo full size: Sunlight through a glass roof onto concrete walls covered in plants"><img src="images/photos/barbican-thumb.jpg" width="480" height="480" alt="Sunlight through a glass roof onto concrete walls covered in plants" loading="lazy"><span class="ov"><b>The Barbican</b></span></button>
+            <button type="button" data-lb data-group="photos" data-full="images/photos/valley.jpg" data-alt="A blue-toned snowy valley with a mountain beyond the pine trees" aria-label="View photo full size: A blue-toned snowy valley with a mountain beyond the pine trees"><img src="images/photos/valley-thumb.jpg" width="480" height="480" alt="A blue-toned snowy valley with a mountain beyond the pine trees" loading="lazy"><span class="ov"><b>Switzerland</b></span></button>
+            <button type="button" data-lb data-group="photos" data-full="images/photos/spider.jpg" data-alt="Close-up of a garden spider" aria-label="View photo full size: Close-up of a garden spider"><img src="images/photos/spider-thumb.jpg" width="480" height="480" alt="Close-up of a garden spider" loading="lazy"><span class="ov"><b>Urban Spider</b></span></button>
+            <button type="button" data-lb data-group="photos" data-full="images/photos/glass-ceiling.jpg" data-alt="Black-and-white view up through a steel-and-glass roof" aria-label="View photo full size: Black-and-white view up through a steel-and-glass roof"><img src="images/photos/glass-ceiling-thumb.jpg" width="480" height="480" alt="Black-and-white view up through a steel-and-glass roof" loading="lazy"><span class="ov"><b>Reykjavik</b></span></button>
+            <button type="button" data-lb data-group="photos" data-full="images/photos/glasses.jpg" data-alt="A purple-lit portrait with reflective glasses" aria-label="View photo full size: A purple-lit portrait with reflective glasses"><img src="images/photos/glasses-thumb.jpg" width="480" height="480" alt="A purple-lit portrait with reflective glasses" loading="lazy"><span class="ov"><b>AR</b></span></button>
+            <button type="button" data-lb data-group="photos" data-full="images/photos/stadium.jpg" data-alt="A packed stadium at dusk during a footy match" aria-label="View photo full size: A packed stadium at dusk during a footy match"><img src="images/photos/stadium-thumb.jpg" width="480" height="480" alt="A packed stadium at dusk during a footy match" loading="lazy"><span class="ov"><b>MCG</b></span></button>
         </div>
         <a class="more" href="https://www.instagram.com/jackofearth/" target="_blank" rel="noopener noreferrer">More on Instagram &rarr;</a>
       </div>
@@ -261,21 +254,13 @@
   (function () {
     var t = document.getElementById('track');
     if (!t) return;
-    var timer = null;
     function step(d) {
       var w = t.clientWidth, max = t.scrollWidth - w, next = t.scrollLeft + d * w;
       if (next > max + 2) next = 0; else if (next < -2) next = max;
       t.scrollTo({ left: next, behavior: 'smooth' });
     }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function start() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      stop(); timer = setInterval(function () { step(1); }, 4500);
-    }
-    document.getElementById('prev').addEventListener('click', function () { stop(); step(-1); });
-    document.getElementById('next').addEventListener('click', function () { stop(); step(1); });
-    ['pointerdown', 'focusin', 'mouseenter', 'touchstart'].forEach(function (e) { t.parentNode.addEventListener(e, stop, { passive: true }); });
-    start();
+    document.getElementById('prev').addEventListener('click', function () { step(-1); });
+    document.getElementById('next').addEventListener('click', function () { step(1); });
   })();
 </script>
 <script>
