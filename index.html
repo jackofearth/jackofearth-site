@@ -60,7 +60,14 @@
   .proj h4 { margin:0; font-size:1.05rem; line-height:1.25; }
   .proj p { margin:0 0 12px; }
   .proj .pill { margin:0; }
-  .proj svg.shot { display:block; width:100%; height:auto; }
+  .shot-btn { display:block; position:relative; width:100%; padding:0; border:0; background:#0f1426; cursor:zoom-in; }
+  .shot-btn .shot { display:block; width:100%; aspect-ratio:400/230; object-fit:cover; object-position:top; }
+  .shot-hint { position:absolute; right:8px; bottom:8px; font-size:.7rem; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(15,20,38,.82); color:#fff; border:1px solid rgba(255,255,255,.35); }
+  .shot-btn:hover .shot-hint, .shot-btn:focus-visible .shot-hint { border-color:var(--accent); color:var(--accent); }
+  .lightbox { position:fixed; inset:0; z-index:50; background:rgba(8,8,7,.92); display:none; align-items:center; justify-content:center; padding:16px; cursor:zoom-out; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:100%; max-height:100%; object-fit:contain; border-radius:10px; border:2px solid var(--accent); }
+  .lightbox .x { position:absolute; top:12px; right:14px; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(20,20,18,.7); color:#fff; font-size:1.5rem; line-height:1; cursor:pointer; padding:0; }
   .carousel { position:relative; margin:0 0 14px; }
   .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:14px; border:1px solid var(--line); }
   .track::-webkit-scrollbar { display:none; }
@@ -118,33 +125,10 @@
           </div>
         </div>
         <div class="proj">
-          <svg class="shot" viewBox="0 0 400 230" role="img" aria-label="Illustration of the Preston Pirates stats dashboard">
-            <defs>
-              <linearGradient id="hd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b2a5c"/><stop offset="1" stop-color="#25387a"/></linearGradient>
-            </defs>
-            <rect width="400" height="230" fill="#0f1426"/>
-            <rect width="400" height="62" fill="url(#hd)"/>
-            <rect y="60" width="400" height="3" fill="#d32030"/>
-            <image href="images/pirates-logo.png" x="16" y="8" width="38" height="49" preserveAspectRatio="xMidYMid meet"/>
-            <text x="64" y="32" fill="#efe9da" font-family="Inter, sans-serif" font-size="19" font-weight="700">Preston Pirates</text>
-            <text x="64" y="49" fill="#aab4d6" font-family="Inter, sans-serif" font-size="10.5">VSBL Regional North East</text>
-            <g font-family="Inter, sans-serif" font-size="9.5" fill="#aab4d6">
-              <rect x="16" y="76" width="58" height="20" rx="10" fill="#d32030"/><text x="45" y="89.5" text-anchor="middle" fill="#fff">Overview</text>
-              <rect x="80" y="76" width="50" height="20" rx="10" fill="#1a2240"/><text x="105" y="89.5" text-anchor="middle">Trends</text>
-              <rect x="136" y="76" width="54" height="20" rx="10" fill="#1a2240"/><text x="163" y="89.5" text-anchor="middle">Leaders</text>
-              <rect x="196" y="76" width="42" height="20" rx="10" fill="#1a2240"/><text x="217" y="89.5" text-anchor="middle">Stats</text>
-              <rect x="244" y="76" width="60" height="20" rx="10" fill="#1a2240"/><text x="274" y="89.5" text-anchor="middle">Ladder</text>
-            </g>
-            <rect x="16" y="108" width="176" height="106" rx="10" fill="#161d38"/>
-            <g fill="#3a63d8">
-              <rect x="30" y="170" width="16" height="30" rx="3"/><rect x="54" y="150" width="16" height="50" rx="3"/>
-              <rect x="78" y="160" width="16" height="40" rx="3"/><rect x="102" y="130" width="16" height="70" rx="3" fill="#d32030"/>
-              <rect x="126" y="148" width="16" height="52" rx="3"/><rect x="150" y="122" width="16" height="78" rx="3"/>
-            </g>
-            <rect x="208" y="108" width="176" height="106" rx="10" fill="#161d38"/>
-            <polyline points="222,190 252,170 282,178 312,146 342,154 372,124" fill="none" stroke="#d32030" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-            <polyline points="222,196 252,188 282,184 312,172 342,168 372,160" fill="none" stroke="#6f8be8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-          </svg>
+          <button class="shot-btn" id="shot-open" type="button" aria-label="View the Preston Pirates dashboard screenshot full size">
+            <img class="shot" src="images/preston-dashboard.jpg" width="1600" height="1499" alt="Screenshot of the Preston Pirates stats dashboard showing game-by-game trends">
+            <span class="shot-hint" aria-hidden="true">Tap to enlarge</span>
+          </button>
           <div class="proj-body">
             <div class="proj-head"><h4>Preston Pirates dashboard</h4></div>
             <p>A stats dashboard I built for my baseball club: team trends, leaders and the ladder.</p>
@@ -172,6 +156,10 @@
     <footer>&copy; 2026 Jack Holden</footer>
   </div>
 </main>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Preston Pirates dashboard screenshot">
+  <button class="x" id="lb-close" type="button" aria-label="Close">&times;</button>
+  <img src="images/preston-dashboard.jpg" alt="Screenshot of the Preston Pirates stats dashboard showing game-by-game trends">
+</div>
 <script>
   // Builds the address at load time so it isn't plain text in the HTML.
   // Clicking the email icon opens the mail app (normal mailto) and also copies the address.
@@ -210,6 +198,18 @@
     document.getElementById('next').addEventListener('click', function () { stop(); step(1); });
     ['pointerdown', 'focusin', 'mouseenter', 'touchstart'].forEach(function (e) { t.parentNode.addEventListener(e, stop, { passive: true }); });
     start();
+  })();
+</script>
+<script>
+  // Tap the dashboard picture to see it full size; tap anywhere or press Esc to close.
+  (function () {
+    var box = document.getElementById('lightbox'), open = document.getElementById('shot-open');
+    if (!box || !open) return;
+    function show() { box.classList.add('open'); document.documentElement.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); }
+    function hide() { box.classList.remove('open'); document.documentElement.style.overflow = ''; open.focus(); }
+    open.addEventListener('click', show);
+    box.addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) hide(); });
   })();
 </script>
 </body>
