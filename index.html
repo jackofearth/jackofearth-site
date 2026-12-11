@@ -38,13 +38,6 @@
   .icons a:hover, .icons a:focus-visible { border-color:var(--accent); color:var(--accent); }
   .icons a.ig:hover, .icons a.ig:focus-visible { border-color:#e1306c; color:#e1306c; }
   .icons a.dc:hover, .icons a.dc:focus-visible { border-color:#5865f2; color:#7c87f7; }
-  .icons a[data-tip]::after {
-    content:attr(data-tip); position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
-    white-space:nowrap; font-size:.75rem; line-height:1; padding:6px 9px; border-radius:6px;
-    background:#121210; color:var(--fg); border:1px solid var(--line); opacity:0; pointer-events:none; transition:opacity .12s; z-index:5;
-  }
-  .icons a[data-tip]:focus-visible::after { opacity:1; }
-  @media (hover:hover) { .icons a[data-tip]:hover::after { opacity:1; } }
   .status { min-height:1.2em; margin:6px 0 0; font-size:.85rem; color:var(--muted); }
   .icons svg.fill { fill:currentColor; stroke:none; }
   .icons svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -52,11 +45,11 @@
   .bio { border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:40px; }
   .bio p { margin:0 0 12px; color:var(--muted); font-size:.95rem; }
   .bio p:last-child { margin:0; }
-  .cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; position:relative; }
+  .cols::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; background:var(--line); }
   .col h3 { font-size:1rem; letter-spacing:.1em; text-transform:uppercase; color:#f6f5ef; font-weight:700; margin:0 0 8px; }
-  .col-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:22px; }
-  .col-head h3 { margin:0 0 8px; }
-  .more { font-size:.78rem; color:var(--muted); text-decoration:none; white-space:nowrap; }
+  .col h3.ph { margin-top:22px; }
+  .more { display:block; text-align:right; margin-top:-6px; font-size:.85rem; color:var(--muted); text-decoration:none; }
   .more:hover, .more:focus-visible { color:#e1306c; text-decoration:underline; }
   .col p { margin:0 0 14px; color:var(--muted); font-size:.95rem; }
   .pill {
@@ -112,6 +105,8 @@
   a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   @media (max-width:560px) {
     .cols { grid-template-columns:1fr; }
+    .cols::before { display:none; }
+    .col + .col { border-top:1px solid var(--line); padding-top:22px; }
     .card { padding:32px 20px 28px; }
   }
 </style>
@@ -124,13 +119,13 @@
       <h1>Jack Holden</h1>
       <p class="tag">TV Editing, App Development, Baseball and Skydiving<br>Melbourne based</p>
       <div class="icons">
-        <a class="ig" href="https://www.instagram.com/jackofearth/" aria-label="Instagram">
+        <a class="ig" href="https://www.instagram.com/jackofearth/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
         </a>
-        <a class="dc" href="https://discord.com/users/286300903412072448" aria-label="Discord">
+        <a class="dc" href="https://discord.com/users/286300903412072448" target="_blank" rel="noopener noreferrer" aria-label="Discord">
           <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
         </a>
-        <a href="#" id="email-link" aria-label="Email (copies the address)" data-tip="Email (copies address)">
+        <a href="#" id="email-link" aria-label="Email (copies the address)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
         </a>
       </div>
@@ -202,7 +197,7 @@
           <button class="cbtn next" id="next" aria-label="Next still">&#8250;</button>
         </div>
         <p>20 years editing factual, current affairs and entertainment television.</p>
-        <div class="col-head"><h3>Photography</h3><a class="more" href="https://www.instagram.com/jackofearth/">More on Instagram &rarr;</a></div>
+        <h3 class="ph">Photography</h3>
         <div class="grid">
             <button type="button" data-lb data-group="photos" data-full="images/photos/london.jpg" data-alt="A London street looking up at a glass tower under a dramatic sky" aria-label="View photo full size: A London street looking up at a glass tower under a dramatic sky"><img src="images/photos/london-thumb.jpg" width="480" height="480" alt="A London street looking up at a glass tower under a dramatic sky" loading="lazy"></button>
             <button type="button" data-lb data-group="photos" data-full="images/photos/wimbledon.jpg" data-alt="A packed tennis stadium with sunbeams over the grass court" aria-label="View photo full size: A packed tennis stadium with sunbeams over the grass court"><img src="images/photos/wimbledon-thumb.jpg" width="480" height="480" alt="A packed tennis stadium with sunbeams over the grass court" loading="lazy"></button>
@@ -214,6 +209,7 @@
             <button type="button" data-lb data-group="photos" data-full="images/photos/glasses.jpg" data-alt="A purple-lit portrait with reflective glasses" aria-label="View photo full size: A purple-lit portrait with reflective glasses"><img src="images/photos/glasses-thumb.jpg" width="480" height="480" alt="A purple-lit portrait with reflective glasses" loading="lazy"></button>
             <button type="button" data-lb data-group="photos" data-full="images/photos/stadium.jpg" data-alt="A packed stadium at dusk during a footy match" aria-label="View photo full size: A packed stadium at dusk during a footy match"><img src="images/photos/stadium-thumb.jpg" width="480" height="480" alt="A packed stadium at dusk during a footy match" loading="lazy"></button>
         </div>
+        <a class="more" href="https://www.instagram.com/jackofearth/" target="_blank" rel="noopener noreferrer">More on Instagram &rarr;</a>
       </div>
     </div>
 
