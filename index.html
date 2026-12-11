@@ -265,6 +265,7 @@
     function go(d) { if (items.length < 2) return; idx = (idx + d + items.length) % items.length; render(); }
     [].forEach.call(document.querySelectorAll('[data-lb]'), function (el) { el.addEventListener('click', function () { show(el); }); });
     box.addEventListener('click', function (e) {
+      if (box.dataset.swiped) return;
       if (e.target.id === 'lb-prev') { go(-1); return; }
       if (e.target.id === 'lb-next') { go(1); return; }
       hide();
