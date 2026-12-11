@@ -20,7 +20,7 @@
       var(--bg);
     background-attachment:fixed;
   }
-  main { max-width:680px; margin:0 auto; padding:44px 16px 56px; }
+  main { max-width:900px; margin:0 auto; padding:44px 16px 56px; }
   .card { background:var(--card); padding:40px 30px 34px; }
   .top { text-align:center; }
   .avatar {
@@ -45,8 +45,7 @@
   .bio { border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:40px; }
   .bio p { margin:0 0 12px; color:var(--muted); font-size:.95rem; }
   .bio p:last-child { margin:0; }
-  .cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; position:relative; }
-  .cols::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; background:var(--line); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   .col h3 { font-size:1rem; letter-spacing:.1em; text-transform:uppercase; color:#f6f5ef; font-weight:700; margin:0 0 8px; }
   .col h3.ph { margin-top:22px; }
   .more { display:block; text-align:right; margin-top:-6px; font-size:.85rem; color:var(--muted); text-decoration:none; }
@@ -68,7 +67,8 @@
   .proj-link { color:inherit; text-decoration:none; display:flex; align-items:center; gap:12px; margin:0 0 8px; }
   .proj-link:hover h4, .proj-link:focus-visible h4 { color:var(--accent); text-decoration:underline; }
   .proj-link img { width:48px; height:48px; border-radius:11px; flex:none; }
-  .track a { flex:0 0 100%; display:block; scroll-snap-align:center; }
+  .track a { flex:0 0 100%; display:block; position:relative; scroll-snap-align:center; }
+  .cap { position:absolute; left:0; right:0; bottom:0; padding:22px 44px 9px 12px; font-size:.78rem; font-weight:600; line-height:1.25; color:#f6f5ef; background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0)); pointer-events:none; }
   .proj-head img { width:48px; height:48px; border-radius:11px; flex:none; }
   .proj h4 { margin:0; font-size:1.05rem; line-height:1.25; }
   .proj p { margin:0 0 12px; }
@@ -105,9 +105,7 @@
   a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   @media (max-width:560px) {
     .cols { grid-template-columns:1fr; }
-    .cols::before { display:none; }
-    .col + .col { border-top:1px solid var(--line); padding-top:22px; }
-    .card { padding:32px 20px 28px; }
+      .card { padding:32px 20px 28px; }
   }
 </style>
 </head>
@@ -142,7 +140,7 @@
     <div class="cols">
       <div class="col">
         <h3>Current projects</h3>
-        <a class="proj logo-card" href="https://lineupfoundry.com" aria-label="Lineup Foundry">
+        <a class="proj logo-card" href="https://lineupfoundry.com" target="_blank" rel="noopener noreferrer" aria-label="Lineup Foundry">
           <img class="lf-anvil" src="images/lf-anvil.svg" alt="" width="586" height="644" loading="lazy">
           <img class="lf-word" src="images/lf-wordmark.webp" alt="Lineup Foundry" width="720" height="313" loading="lazy">
         </a>
@@ -186,12 +184,12 @@
         <h3>TV Editing Work</h3>
         <div class="carousel">
           <div class="track" id="track" tabindex="0" aria-label="Stills from shows I've edited">
-            <a href="https://editing.jackofearth.com" aria-label="TV editing portfolio"><img src="images/editing/moon.jpg" width="1000" height="562" alt="Still from Moon Landing" loading="lazy"></a>
-            <a href="https://editing.jackofearth.com" aria-label="TV editing portfolio"><img src="images/editing/blackholes.jpg" width="1000" height="562" alt="Still from a show I edited" loading="lazy"></a>
-            <a href="https://editing.jackofearth.com" aria-label="TV editing portfolio"><img src="images/editing/prince.jpg" width="1000" height="562" alt="Still from a show I edited" loading="lazy"></a>
-            <a href="https://editing.jackofearth.com" aria-label="TV editing portfolio"><img src="images/editing/take-that.jpg" width="1000" height="562" alt="Still from a show I edited" loading="lazy"></a>
-            <a href="https://editing.jackofearth.com" aria-label="TV editing portfolio"><img src="images/editing/listening-post.jpg" width="1000" height="562" alt="Still from a show I edited" loading="lazy"></a>
-            <a href="https://editing.jackofearth.com" aria-label="TV editing portfolio"><img src="images/editing/vampires.jpg" width="1000" height="562" alt="Still from a show I edited" loading="lazy"></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Moon Landing – Global – TV editing portfolio"><img src="images/editing/moon.jpg" width="1000" height="562" alt="Still from Moon Landing – Global" loading="lazy"><span class="cap">Moon Landing – Global</span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="How the Universe Works – Discovery Science – TV editing portfolio"><img src="images/editing/blackholes.jpg" width="1000" height="562" alt="Still from How the Universe Works – Discovery Science" loading="lazy"><span class="cap">How the Universe Works – Discovery Science</span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Dispatches: The Prince and the Paedophile – TV editing portfolio"><img src="images/editing/prince.jpg" width="1000" height="562" alt="Still from Dispatches: The Prince and the Paedophile" loading="lazy"><span class="cap">Dispatches: The Prince and the Paedophile</span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Take That – BBC One – TV editing portfolio"><img src="images/editing/take-that.jpg" width="1000" height="562" alt="Still from Take That – BBC One" loading="lazy"><span class="cap">Take That – BBC One</span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="The Listening Post – Al Jazeera – TV editing portfolio"><img src="images/editing/listening-post.jpg" width="1000" height="562" alt="Still from The Listening Post – Al Jazeera" loading="lazy"><span class="cap">The Listening Post – Al Jazeera</span></a>
+            <a href="https://editing.jackofearth.com" target="_blank" rel="noopener noreferrer" aria-label="Mythical Beasts: Vampires – Discovery – TV editing portfolio"><img src="images/editing/vampires.jpg" width="1000" height="562" alt="Still from Mythical Beasts: Vampires – Discovery" loading="lazy"><span class="cap">Mythical Beasts: Vampires – Discovery</span></a>
           </div>
           <button class="cbtn prev" id="prev" aria-label="Previous still">&#8249;</button>
           <button class="cbtn next" id="next" aria-label="Next still">&#8250;</button>
